@@ -1,0 +1,357 @@
+# Python Practice Projects
+
+## Project 1
+
+```python
+a = [10, 18, 123, 165, 19, 199]
+```
+
+### Task 1: Fetch all three-digit numbers
+
+```python
+a = [10, 18, 123, 165, 19, 199]
+
+for num in a:
+    if 100 <= num <= 999:
+        print(num)
+```
+
+### Task 2: Fetch the second largest number
+
+```python
+a = [10, 18, 123, 165, 19, 199]
+
+a.sort()
+print("Second Largest:", a[-2])
+```
+
+---
+
+# Project 2
+
+```python
+a = [167, 12, "Sam", 45, "Max", 286, "Tom"]
+```
+
+### Task 1: Fetch only integers
+
+```python
+a = [167, 12, "Sam", 45, "Max", 286, "Tom"]
+
+for item in a:
+    if isinstance(item, int):
+        print(item)
+```
+
+### Task 2: Fetch the second largest integer
+
+```python
+a = [167, 12, "Sam", 45, "Max", 286, "Tom"]
+
+numbers = []
+
+for item in a:
+    if isinstance(item, int):
+        numbers.append(item)
+
+numbers.sort()
+print("Second Largest:", numbers[-2])
+```
+
+---
+
+# Project 3
+
+```python
+lst = [12, 18, 65, 17, 98, 56]
+```
+
+### Find the largest number
+
+```python
+lst = [12, 18, 65, 17, 98, 56]
+
+largest = lst[0]
+
+for num in lst:
+    if num > largest:
+        largest = num
+
+print("Largest Number:", largest)
+```
+
+---
+
+# Project 4 - AWS Automation with boto3
+
+## Fetch Running EC2 Instances
+
+```python
+import boto3
+
+ec2 = boto3.client("ec2", region_name="us-east-1")
+
+response = ec2.describe_instances(
+    Filters=[
+        {
+            "Name": "instance-state-name",
+            "Values": ["running"]
+        }
+    ]
+)
+
+for reservation in response["Reservations"]:
+    for instance in reservation["Instances"]:
+        print(instance["InstanceId"])
+```
+
+---
+
+## Filter Instances by Running State
+
+```python
+import boto3
+
+ec2 = boto3.resource("ec2")
+
+instances = ec2.instances.filter(
+    Filters=[
+        {
+            "Name": "instance-state-name",
+            "Values": ["running"]
+        }
+    ]
+)
+
+for instance in instances:
+    print(instance.id)
+```
+
+---
+
+## Print Instance Details
+
+```python
+import boto3
+
+ec2 = boto3.resource("ec2")
+
+for instance in ec2.instances.filter(
+    Filters=[
+        {
+            "Name": "instance-state-name",
+            "Values": ["running"]
+        }
+    ]
+):
+    print(f"Instance ID : {instance.id}")
+    print(f"Instance Type : {instance.instance_type}")
+    print(f"Public IP : {instance.public_ip_address}")
+    print("-" * 30)
+```
+
+---
+
+# Project 5
+
+## Reverse a String Without Built-in Functions
+
+```python
+s = "Python"
+
+reverse = ""
+
+for char in s:
+    reverse = char + reverse
+
+print(reverse)
+```
+
+Output:
+
+```text
+nohtyP
+```
+
+---
+
+# Project 6
+
+## Word Frequency Count
+
+```python
+a = "This is Jerry"
+
+words = a.split()
+
+frequency = {}
+
+for word in words:
+    if word in frequency:
+        frequency[word] += 1
+    else:
+        frequency[word] = 1
+
+print(frequency)
+```
+
+Output:
+
+```python
+{'This': 1, 'is': 1, 'Jerry': 1}
+```
+
+---
+
+# Project 7
+
+## Check Palindrome
+
+```python
+s = "madam"
+
+if s == s[::-1]:
+    print("Palindrome")
+else:
+    print("Not Palindrome")
+```
+
+---
+
+# Project 8
+
+## First Non-Repeated Character
+
+```python
+s = "swiss"
+
+frequency = {}
+
+for char in s:
+    frequency[char] = frequency.get(char, 0) + 1
+
+for char in s:
+    if frequency[char] == 1:
+        print(char)
+        break
+```
+
+Output:
+
+```text
+w
+```
+
+---
+
+# Project 9
+
+## Sort Dictionary by Values
+
+```python
+data = {
+    "a": 50,
+    "b": 10,
+    "c": 30
+}
+
+sorted_data = dict(
+    sorted(
+        data.items(),
+        key=lambda item: item[1]
+    )
+)
+
+print(sorted_data)
+```
+
+Output:
+
+```python
+{'b': 10, 'c': 30, 'a': 50}
+```
+
+---
+
+# Project 10
+
+## Count ERROR Entries in a Log File
+
+### Sample Log File
+
+```text
+INFO Server Started
+ERROR Database Connection Failed
+INFO User Login
+ERROR Disk Full
+ERROR Timeout
+```
+
+### Python Script
+
+```python
+error_count = 0
+
+with open("app.log", "r") as file:
+    for line in file:
+        if "ERROR" in line:
+            error_count += 1
+
+print("Total ERROR Entries:", error_count)
+```
+
+Output:
+
+```text
+Total ERROR Entries: 3
+```
+
+---
+
+# Interview Questions
+
+### Q1. Difference between List and Tuple?
+
+* List → Mutable
+* Tuple → Immutable
+
+### Q2. Difference between append() and extend()?
+
+```python
+a = [1, 2]
+a.append([3, 4])
+
+# Output:
+# [1, 2, [3, 4]]
+```
+
+```python
+a = [1, 2]
+a.extend([3, 4])
+
+# Output:
+# [1, 2, 3, 4]
+```
+
+### Q3. Difference between remove(), pop(), and del?
+
+* remove() → Removes value
+* pop() → Removes index and returns value
+* del → Deletes object/index
+
+### Q4. What is boto3?
+
+AWS SDK for Python used to automate AWS services.
+
+### Q5. How does boto3 authenticate?
+
+```bash
+aws configure
+```
+
+Using:
+
+* Access Key
+* Secret Key
+* IAM Role
+* AWS CLI Profile

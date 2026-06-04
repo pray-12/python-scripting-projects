@@ -1,0 +1,11 @@
+"""
+Project: start_ec2.py
+"""
+import boto3
+
+def main():
+    print("Running: start_ec2.py")
+    # Add AWS automation logic here
+
+if __name__ == "__main__":
+    main()
